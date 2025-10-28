@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<!-- saved from url=(0568)https://agent-storage.minimaxi.com/matrix/api/v1/storage/object/chat/328035175068595/iq_test.html?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjUwOTU3NjMsInVzZXIiOnsiaWQiOiI0Mzk0ODk1MzU3NTQ5NzcyODUiLCJuYW1lIjoi5p6X56W6IiwiYXZhdGFyIjoiaHR0cHM6Ly90aGlyZHd4LnFsb2dvLmNuL21tb3Blbi92aV8zMi9QaWFqeFNxQlJhRUtZanRNWmVWcmZDU0lzQXVjYUs2OGdOdGtlSmtMZU4waWFRQ2s0ZTMzbHRFbzZyRXRqQThodUJIa3lqemZiNG1RQkdZTVowcmljS0NrVDhva1l2ZUh3Mm1SbGRSVVd0eGlhSGprSHA2Y1BXTjdMQS8xMzIiLCJkZXZpY2VJRCI6IjM5ODA1NTQ2IiwiaXNBbm9ueW1vdXMiOmZhbHNlfX0.0E2QQRSmXIfsKcTvuNoLF2Y_xuUA6UTL9KQX82BPVfA -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线智商测试 - 专业智力评估</title>
+    <link href="./css2" rel="stylesheet">
+    <style>
+        /* 基础样式和变量 */
+        :root {
+            /* 颜色系统 */
+            --primary-100: #E6F0FF;
+            --primary-500: #0066FF;
+            --primary-700: #0047B3;
+            --neutral-50: #F8F9FA;
+            --neutral-100: #FFFFFF;
+            --neutral-400: #CED4DA;
+            --neutral-600: #6C757D;
+            --neutral-800: #212529;
+            --success-500: #28A745;
+            --warning-500: #FFC107;
+            --error-500: #DC3545;
+
+            /* 字体系统 */
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --h1-size: clamp(48px, 5vw, 64px);
+            --h2-size: clamp(32px, 4vw, 40px);
+            --h3-size: clamp(20px, 2.5vw, 24px);
+            --body-size: 18px;
+            --small-size: 14px;
+
+            /* 间距系统 */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-xxl: 64px;
+            --space-xxxl: 96px;
+
+            /* 圆角和阴影 */
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --shadow-md: 0px 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0px 8px 24px rgba(0, 102, 255, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            font-size: var(--body-size);
+            line-height: 1.6;
+            color: var(--neutral-800);
+            background-color: var(--neutral-50);
+            min-height: 100vh;
+        }
+
+        /* 容器和布局 */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: var(--space-lg);
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: var(--space-xxxl) var(--space-lg);
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* 卡片样式 */
+        .card {
+            background: var(--neutral-100);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+
+        /* 标题样式 */
+        .title {
+            font-size: var(--h1-size);
+            font-weight: 700;
+            line-height: 1.2;
+            text-align: center;
+            margin-bottom: var(--space-lg);
+            color: var(--neutral-800);
+        }
+
+        .section-title {
+            font-size: var(--h2-size);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: var(--space-md);
+            color: var(--neutral-800);
+        }
+
+        .question-title {
+            font-size: var(--h3-size);
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: var(--space-lg);
+            color: var(--neutral-800);
+        }
+
+        /* 按钮样式 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 56px;
+            padding: var(--space-sm) var(--space-lg);
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 250ms ease-out;
+            text-decoration: none;
+            min-width: 200px;
+        }
+
+        .btn-primary {
+            background: var(--primary-500);
+            color: var(--neutral-100);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-700);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0px) scale(0.98);
+        }
+
+        .btn-secondary {
+            background: var(--neutral-100);
+            color: var(--neutral-800);
+            border: 2px solid var(--neutral-400);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-500);
+            background: var(--primary-100);
+        }
+
+        .btn-option {
+            width: 100%;
+            min-height: 56px;
+            padding: var(--space-sm) var(--space-md);
+            background: var(--neutral-100);
+            color: var(--neutral-800);
+            border: 1px solid var(--neutral-400);
+            border-radius: var(--radius-sm);
+            text-align: left;
+            cursor: pointer;
+            transition: all 250ms ease-out;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-sm);
+        }
+
+        .btn-option:hover {
+            background: var(--primary-100);
+            border-color: var(--primary-500);
+        }
+
+        .btn-option.selected {
+            background: var(--primary-100);
+            border: 2px solid var(--primary-500);
+        }
+
+        .btn-option.correct {
+            background: var(--success-500);
+            color: white;
+            border-color: var(--success-500);
+        }
+
+        .btn-option.incorrect {
+            background: var(--error-500);
+            color: white;
+            border-color: var(--error-500);
+        }
+
+        /* 进度条 */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: var(--neutral-100);
+            padding: var(--space-sm) var(--space-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--neutral-400);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: var(--space-xs);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-500);
+            border-radius: 4px;
+            transition: width 300ms ease-out;
+        }
+
+        .progress-text {
+            font-size: var(--small-size);
+            color: var(--neutral-600);
+            text-align: center;
+        }
+
+        /* 测试区域 */
+        .test-container {
+            margin-top: calc(var(--space-xxxl) + 60px);
+        }
+
+        .question-card {
+            background: var(--neutral-100);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+        }
+
+        .question-number {
+            font-size: var(--h3-size);
+            font-weight: 600;
+            color: var(--primary-500);
+        }
+
+        .timer {
+            font-size: var(--small-size);
+            color: var(--neutral-600);
+            font-weight: 600;
+        }
+
+        .timer.warning {
+            color: var(--warning-500);
+        }
+
+        .timer.danger {
+            color: var(--error-500);
+        }
+
+        /* 答案选项 */
+        .options-container {
+            margin-bottom: var(--space-lg);
+        }
+
+        /* 结果页面 */
+        .results-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xl);
+            align-items: center;
+            margin-bottom: var(--space-xl);
+        }
+
+        .score-gauge {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin: 0 auto;
+        }
+
+        .score-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--success-500) 0deg,
+                var(--success-500) var(--score-degree, 0deg),
+                var(--neutral-400) var(--score-degree, 0deg),
+                var(--neutral-400) 360deg
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .score-inner {
+            width: 120px;
+            height: 120px;
+            background: var(--neutral-100);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .score-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--neutral-800);
+        }
+
+        .score-label {
+            font-size: var(--small-size);
+            color: var(--neutral-600);
+        }
+
+        .score-analysis {
+            text-align: left;
+        }
+
+        .score-level {
+            font-size: var(--h3-size);
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            color: var(--success-500);
+        }
+
+        .score-description {
+            color: var(--neutral-600);
+            margin-bottom: var(--space-md);
+        }
+
+        /* 说明页面 */
+        .instructions {
+            text-align: left;
+            margin-bottom: var(--space-xl);
+        }
+
+        .instructions h3 {
+            color: var(--neutral-800);
+            margin-bottom: var(--space-sm);
+        }
+
+        .instructions ul {
+            margin-left: var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+
+        .instructions li {
+            margin-bottom: var(--space-xs);
+            color: var(--neutral-600);
+        }
+
+        /* 居中对齐 */
+        .center {
+            text-align: center;
+        }
+
+        .actions {
+            display: flex;
+            gap: var(--space-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--space-sm);
+            }
+
+            .page {
+                padding: var(--space-xl) var(--space-sm);
+            }
+
+            .progress-container {
+                padding: var(--space-sm);
+            }
+
+            .test-container {
+                margin-top: calc(var(--space-xl) + 60px);
+            }
+
+            .results-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .score-analysis {
+                text-align: center;
+            }
+
+            .actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* 动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* 无障碍设计 */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* 加载状态 */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- 进度条 -->
+    <div class="progress-container" id="progressContainer">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+        </div>
+        <div class="progress-text" id="progressText">题目 1 / 20</div>
+    </div>
+
+    <!-- 欢迎页面 -->
+    <div class="page" id="welcomePage">
+        <div class="container">
+            <div class="card fade-in">
+                <h1 class="title">在线智商测试</h1>
+                <p class="center" style="color: var(--neutral-600); margin-bottom: var(--space-sm);">
+                    专业智力评估，帮助您了解自己的认知能力
+                </p>
+                <p class="center" style="color: var(--neutral-600); font-size: var(--small-size); margin-bottom: var(--space-xl);">
+                    <span style="color: var(--primary-500); font-weight: 600;">林祺开发</span>
+                </p>
+                
+                <div class="instructions">
+                    <h3>测试说明：</h3>
+                    <ul>
+                        <li>本测试包含 20 道题目，涵盖逻辑推理、数学计算、图形识别、空间想象等多个方面</li>
+                        <li>建议在安静的环境中完成测试，避免干扰</li>
+                        <li>每题限时 90 秒，请合理安排时间</li>
+                        <li>请根据第一感觉选择答案，无需过度思考</li>
+                        <li>测试完成后将获得详细的智力评估报告</li>
+                    </ul>
+                </div>
+
+                <div class="center">
+                    <button class="btn btn-primary" onclick="startTest()">
+                        开始测试
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 测试页面 -->
+    <div class="page active" id="testPage">
+        <div class="container">
+            <div class="test-container">
+                <div class="question-card fade-in" id="questionCard">
+                    <div class="question-header">
+                        <div class="question-number" id="questionNumber">题目 1</div>
+                        <div class="timer" id="timer">00:32</div>
+                    </div>
+                    
+                    <div class="question-title" id="questionText">如果所有的玫瑰都是花，所有的花都需要水，那么玫瑰需要什么？</div>
+                    
+                    <div class="options-container" id="optionsContainer"><button class="btn-option">
+                    <span>水</span>
+                    <span style="color: var(--neutral-400); font-size: var(--small-size);">
+                        A
+                    </span>
+                </button><button class="btn-option">
+                    <span>阳光</span>
+                    <span style="color: var(--neutral-400); font-size: var(--small-size);">
+                        B
+                    </span>
+                </button><button class="btn-option">
+                    <span>土壤</span>
+                    <span style="color: var(--neutral-400); font-size: var(--small-size);">
+                        C
+                    </span>
+                </button><button class="btn-option">
+                    <span>空气</span>
+                    <span style="color: var(--neutral-400); font-size: var(--small-size);">
+                        D
+                    </span>
+                </button></div>
+                    
+                    <div class="center">
+                        <button class="btn btn-primary" id="nextButton" onclick="nextQuestion()" disabled="">下一题</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结果页面 -->
+    <div class="page" id="resultsPage">
+        <div class="container">
+            <div class="card fade-in">
+                <h2 class="section-title center">测试完成！</h2>
+                
+                <div class="results-container">
+                    <div class="score-gauge">
+                        <div class="score-circle" id="scoreCircle" style="--score-degree: 225deg;">
+                            <div class="score-inner">
+                                <div class="score-number" id="scoreNumber">100</div>
+                                <div class="score-label">智商分数</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="score-analysis">
+                        <div class="score-level" id="scoreLevel">中等水平</div>
+                        <div class="score-description" id="scoreDescription">您的智力水平处于正常范围内，具备良好的认知能力。</div>
+                        <div style="color: var(--neutral-600); font-size: var(--small-size);">
+                            <div>答对题目：<span id="correctAnswers">8</span> / 20</div>
+                            <div>用时：<span id="totalTime">1</span> 分钟</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-primary" onclick="restartTest()">
+                        重新测试
+                    </button>
+                    <button class="btn btn-secondary" onclick="showWelcome()">
+                        返回首页
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 测试数据
+        const testQuestions = [
+            {
+                type: 'logic',
+                question: '如果所有的玫瑰都是花，所有的花都需要水，那么玫瑰需要什么？',
+                options: ['水', '阳光', '土壤', '空气'],
+                correct: 0,
+                explanation: '这是一个逻辑推理题。通过三段论推理可以得出结论。'
+            },
+            {
+                type: 'math',
+                question: '找规律：2, 6, 12, 20, 30, ?',
+                options: ['42', '40', '38', '36'],
+                correct: 0,
+                explanation: '规律是 n(n+1)，所以第6项是 6×7=42。'
+            },
+            {
+                type: 'pattern',
+                question: '观察序列：A, C, F, J, O, ?',
+                options: ['T', 'U', 'V', 'S'],
+                correct: 0,
+                explanation: '字母间隔分别为 2, 3, 4, 5, 6 个字母，所以下一个是 O+6=T。'
+            },
+            {
+                type: 'logic',
+                question: '小明比小红高，小红比小李高，那么小李比谁矮？',
+                options: ['小明', '小红', '两人都高', '无法确定'],
+                correct: 0,
+                explanation: '根据传递性，小李比小明和小红都矮。'
+            },
+            {
+                type: 'math',
+                question: '如果 x + 3 = 7，那么 2x + 1 = ?',
+                options: ['9', '11', '13', '15'],
+                correct: 0,
+                explanation: 'x = 4，所以 2×4 + 1 = 9。'
+            },
+            {
+                type: 'pattern',
+                question: '找规律：1, 4, 9, 16, 25, ?',
+                options: ['36', '30', '32', '34'],
+                correct: 0,
+                explanation: '这是平方数序列，下一项是 6²=36。'
+            },
+            {
+                type: 'logic',
+                question: '所有的鸟都会飞，企鹅是鸟，那么企鹅会飞吗？',
+                options: ['会', '不会', '不一定', '无法确定'],
+                correct: 1,
+                explanation: '虽然企鹅是鸟，但企鹅不会飞，这是一个反例。'
+            },
+            {
+                type: 'math',
+                question: '一个正方形的对角线长10厘米，它的面积是多少？',
+                options: ['50平方厘米', '25平方厘米', '100平方厘米', '75平方厘米'],
+                correct: 0,
+                explanation: '正方形面积 = (对角线)² / 2 = 10² / 2 = 50平方厘米。'
+            },
+            {
+                type: 'pattern',
+                question: '观察：2, 3, 5, 7, 11, ?',
+                options: ['13', '15', '17', '19'],
+                correct: 0,
+                explanation: '这是质数序列，下一个质数是13。'
+            },
+            {
+                type: 'logic',
+                question: '如果下雨，地就会湿。现在地湿了，那么一定下雨了吗？',
+                options: ['一定下雨了', '不一定下雨', '一定没下雨', '无法判断'],
+                correct: 1,
+                explanation: '这是充分条件和必要条件的区别，地湿不一定是下雨造成的。'
+            },
+            {
+                type: 'math',
+                question: '一个圆的半径扩大2倍，面积扩大几倍？',
+                options: ['2倍', '4倍', '6倍', '8倍'],
+                correct: 1,
+                explanation: '面积与半径的平方成正比，所以扩大4倍。'
+            },
+            {
+                type: 'pattern',
+                question: '找规律：3, 6, 12, 24, 48, ?',
+                options: ['96', '72', '84', '108'],
+                correct: 0,
+                explanation: '每个数都是前一个数的2倍，所以48×2=96。'
+            },
+            {
+                type: 'logic',
+                question: '所有的程序员都会编程，小王会编程，那么小王一定是程序员吗？',
+                options: ['一定是', '一定不是', '不一定是', '无法确定'],
+                correct: 2,
+                explanation: '会编程的不一定是程序员，可能是其他职业。'
+            },
+            {
+                type: 'math',
+                question: '如果 a:b = 3:4，b:c = 2:3，那么 a:c = ?',
+                options: ['1:2', '3:6', '1:3', '2:3'],
+                correct: 0,
+                explanation: '通过比例计算，a:c = 3:6 = 1:2。'
+            },
+            {
+                type: 'pattern',
+                question: '观察序列：1, 1, 2, 3, 5, 8, ?',
+                options: ['13', '11', '15', '12'],
+                correct: 0,
+                explanation: '这是斐波那契数列，每个数是前两个数的和，8+5=13。'
+            },
+            {
+                type: 'logic',
+                question: '如果一个数大于5且小于10，那么这个数可能是？',
+                options: ['3', '7', '12', '4'],
+                correct: 1,
+                explanation: '7大于5且小于10，符合条件。'
+            },
+            {
+                type: 'math',
+                question: '一个正方体的表面积是54平方厘米，它的体积是多少？',
+                options: ['27立方厘米', '81立方厘米', '125立方厘米', '64立方厘米'],
+                correct: 0,
+                explanation: '正方体边长为3厘米，体积为3³=27立方厘米。'
+            },
+            {
+                type: 'pattern',
+                question: '找规律：1, 4, 2, 8, 3, 12, ?',
+                options: ['4', '16', '6', '24'],
+                correct: 0,
+                explanation: '奇数位置是1,2,3,4...，偶数位置是4,8,12...。'
+            },
+            {
+                type: 'logic',
+                question: '所有的水果都甜，苹果是水果，所以苹果甜。这个推理正确吗？',
+                options: ['正确', '错误', '部分正确', '无法判断'],
+                correct: 1,
+                explanation: '推理的大前提"所有水果都甜"是错误的，不是所有水果都甜。'
+            },
+            {
+                type: 'math',
+                question: '一个数的平方等于64，这个数可能是？',
+                options: ['±8', '±6', '±4', '±2'],
+                correct: 0,
+                explanation: '8²=64，(-8)²=64，所以这个数可能是±8。'
+            }
+        ];
+
+        // 测试状态
+        let currentQuestion = 0;
+        let score = 0;
+        let answers = [];
+        let startTime = 0;
+        let questionStartTime = 0;
+        let timerInterval = null;
+        let timeLeft = 90;
+
+        // DOM 元素
+        const welcomePage = document.getElementById('welcomePage');
+        const testPage = document.getElementById('testPage');
+        const resultsPage = document.getElementById('resultsPage');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const questionNumber = document.getElementById('questionNumber');
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const timer = document.getElementById('timer');
+        const nextButton = document.getElementById('nextButton');
+        const scoreCircle = document.getElementById('scoreCircle');
+        const scoreNumber = document.getElementById('scoreNumber');
+        const scoreLevel = document.getElementById('scoreLevel');
+        const scoreDescription = document.getElementById('scoreDescription');
+        const correctAnswers = document.getElementById('correctAnswers');
+        const totalTime = document.getElementById('totalTime');
+
+        // 开始测试
+        function startTest() {
+            welcomePage.classList.remove('active');
+            testPage.classList.add('active');
+            progressContainer.classList.remove('hidden');
+            
+            currentQuestion = 0;
+            score = 0;
+            answers = [];
+            startTime = Date.now();
+            
+            showQuestion();
+            startTimer();
+        }
+
+        // 显示题目
+        function showQuestion() {
+            const question = testQuestions[currentQuestion];
+            
+            questionNumber.textContent = `题目 ${currentQuestion + 1}`;
+            questionText.textContent = question.question;
+            
+            // 生成选项
+            optionsContainer.innerHTML = '';
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'btn-option';
+                button.innerHTML = `
+                    <span>${option}</span>
+                    <span style="color: var(--neutral-400); font-size: var(--small-size);">
+                        ${String.fromCharCode(65 + index)}
+                    </span>
+                `;
+                button.onclick = () => selectOption(index, button);
+                optionsContainer.appendChild(button);
+            });
+            
+            // 更新进度
+            const progress = ((currentQuestion) / testQuestions.length) * 100;
+            progressFill.style.width = `${progress}%`;
+            progressText.textContent = `题目 ${currentQuestion + 1} / ${testQuestions.length}`;
+            
+            // 重置下一题按钮
+            nextButton.disabled = true;
+            nextButton.textContent = currentQuestion === testQuestions.length - 1 ? '完成测试' : '下一题';
+            
+            // 重置计时器
+            resetTimer();
+            questionStartTime = Date.now();
+        }
+
+        // 选择答案
+        function selectOption(optionIndex, button) {
+            // 清除之前的选择
+            document.querySelectorAll('.btn-option').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            // 选择当前选项
+            button.classList.add('selected');
+            nextButton.disabled = false;
+            
+            // 记录答案
+            answers[currentQuestion] = {
+                selected: optionIndex,
+                correct: testQuestions[currentQuestion].correct,
+                time: Date.now() - questionStartTime
+            };
+            
+            // 如果选择正确，增加分数
+            if (optionIndex === testQuestions[currentQuestion].correct) {
+                score++;
+            }
+        }
+
+        // 下一题
+        function nextQuestion() {
+            if (currentQuestion < testQuestions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                finishTest();
+            }
+        }
+
+        // 完成测试
+        function finishTest() {
+            clearInterval(timerInterval);
+            testPage.classList.remove('active');
+            resultsPage.classList.add('active');
+            progressContainer.classList.add('hidden');
+            
+            // 计算结果
+            const totalTimeMinutes = Math.round((Date.now() - startTime) / 60000);
+            const iqScore = calculateIQ(score, totalTimeMinutes);
+            
+            // 显示结果
+            displayResults(iqScore, totalTimeMinutes);
+        }
+
+        // 计算智商分数
+        function calculateIQ(correctAnswers, totalTimeMinutes) {
+            // 基础分数：根据正确率
+            let baseScore = (correctAnswers / testQuestions.length) * 100;
+            
+            // 时间奖励：快速完成有额外分数
+            const averageTimePerQuestion = totalTimeMinutes / testQuestions.length;
+            let timeBonus = 0;
+            if (averageTimePerQuestion < 1) timeBonus = 10;
+            else if (averageTimePerQuestion < 1.5) timeBonus = 5;
+            
+            // 最终分数
+            const finalScore = Math.round(baseScore + timeBonus);
+            
+            // 转换为智商分数（100为平均，15为标准差）
+            const iqScore = Math.round(100 + (finalScore - 50) * 0.6);
+            
+            return Math.max(70, Math.min(160, iqScore));
+        }
+
+        // 显示结果
+        function displayResults(iqScore, totalTimeMinutes) {
+            // 设置分数圆环
+            const percentage = (iqScore / 160) * 360;
+            scoreCircle.style.setProperty('--score-degree', `${percentage}deg`);
+            scoreNumber.textContent = iqScore;
+            
+            // 设置等级和描述
+            let level, description;
+            if (iqScore >= 130) {
+                level = '超常水平';
+                description = '您的智力水平非常出色，超过了绝大多数人。您具有优秀的逻辑思维和问题解决能力。';
+            } else if (iqScore >= 115) {
+                level = '优秀水平';
+                description = '您的智力水平高于平均水平，具有很强的分析和推理能力。';
+            } else if (iqScore >= 85) {
+                level = '中等水平';
+                description = '您的智力水平处于正常范围内，具备良好的认知能力。';
+            } else {
+                level = '待提高';
+                description = '您的智力水平可能需要进一步开发和训练，建议多进行智力训练。';
+            }
+            
+            scoreLevel.textContent = level;
+            scoreDescription.textContent = description;
+            
+            // 显示统计信息
+            correctAnswers.textContent = score;
+            totalTime.textContent = totalTimeMinutes;
+        }
+
+        // 计时器功能
+        function startTimer() {
+            timeLeft = 90;
+            updateTimer();
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimer();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    // 时间到，自动跳到下一题
+                    nextQuestion();
+                }
+            }, 1000);
+        }
+
+        function updateTimer() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            timer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // 改变颜色警告
+            timer.classList.remove('warning', 'danger');
+            if (timeLeft <= 10) {
+                timer.classList.add('danger');
+            } else if (timeLeft <= 30) {
+                timer.classList.add('warning');
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 90;
+            timer.classList.remove('warning', 'danger');
+        }
+
+        // 重新测试
+        function restartTest() {
+            resultsPage.classList.remove('active');
+            startTest();
+        }
+
+        // 返回首页
+        function showWelcome() {
+            resultsPage.classList.remove('active');
+            welcomePage.classList.add('active');
+        }
+
+        // 页面加载完成
+        document.addEventListener('DOMContentLoaded', function() {
+            // 添加键盘支持
+            document.addEventListener('keydown', function(e) {
+                if (testPage.classList.contains('active')) {
+                    const options = document.querySelectorAll('.btn-option');
+                    if (e.key >= '1' && e.key <= '4') {
+                        const index = parseInt(e.key) - 1;
+                        if (options[index]) {
+                            options[index].click();
+                        }
+                    } else if (e.key === 'Enter' && !nextButton.disabled) {
+                        nextQuestion();
+                    }
+                }
+            });
+        });
+    </script>
+
+</body></html>
